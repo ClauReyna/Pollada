@@ -61,13 +61,13 @@ const entregas = [["Quilla 245, El Agustino, Perú","","Quilla 245, El Agustino,
 ["C. las Mandarinas Mz.X - Lt.18, Ate 15498, Perú","","C. las Mandarinas Mz.X - Lt.18, Ate 15498, Perú"],
 ["Av. Nicolás Ayllón 8274, Lima 15487, Perú","","Av. Nicolás Ayllón 8274, Lima 15487, Perú"],
 ["Avenida San Martín Mz.A - Lt.8, Ate, Perú","","Avenida San Martín Mz.A - Lt.8, Ate, Perú"],
-["X4C6+2RP, C. 27, Lima 15487, Perú","","X4C6+2RP, C. 27, Lima 15487, Perú"],
+["Cooperativa Manylsa Mz. X Lt. 5, Santa Clara, Ate","","-12.029990196228027,-76.88787841796875"],
 ["C. 2 Mz.S - Lt.1, Ate 15487, Perú","","C. 2 Mz.S - Lt.1, Ate 15487, Perú"],
-["X4PC+8XV, Las Azucenas, Lima 15487, Perú","","X4PC+8XV, Las Azucenas, Lima 15487, Perú"],
-["X4PC+8XV, Las Azucenas, Lima 15487, Perú","Misma dirección que la parada anterior","X4PC+8XV, Las Azucenas, Lima 15487, Perú"]];
+["Calle Las Azucenas Mz. G Lt. 5, Asoc. Sol de las Viñas de Santa Clara, Ate","","-12.0139866,-76.8775155"],
+["Calle Las Azucenas Mz. G Lt. 5, Asoc. Sol de las Viñas de Santa Clara, Ate","Misma dirección que la parada anterior","-12.0139866,-76.8775155"]];
 // Distrito de cada entrega, en orden
 const E="El Agustino",S="Santa Anita",M="La Molina",A="Ate",X="por confirmar";
-const distritos=[E,E,E,X,S,S,S,S+" (probable)",S,E,E,"San Luis",X,"Santiago de Surco",M,M+" (probable)",M,X,S,X,S,S+" (probable)",A,S,S,A,A,A,A,A+" (probable)",A,A+" (probable)",A,A+" (probable)",A+" (probable)"];
+const distritos=[E,E,E,X,S,S,S,S+" (probable)",S,E,E,"San Luis",X,"Santiago de Surco",M,M+" (probable)",M,X,S,X,S,S+" (probable)",A,S,S,A,A,A,A,A+" (probable)",A,A,A,A,A];
 // Referencias ya identificadas (número de entrega: referencia)
 const refs={2:"Cerca al óvalo La Paz (cruce Incahuasi con Ruiseñores)",28:"Cruce calle Los Damascos con Guindas",30:"En la Carretera Central, al costado del grifo Repsol",34:"Espaldas del mercado Sol de las Viñas",35:"Espalda del mercado Sol de las Viñas"};
 // Peso del pavo en kg, mismo orden que las entregas
@@ -108,7 +108,13 @@ const clientes = [["Magali Sarmiento","Armando Sarmiento","954715712","954715712
 ["Sofia Chacchi","","936274671","936274671"],
 ["Luis Felix","Nora Cordova","989713384","989713384"],
 ["Luis Felix","Nora Cordova","989713384","989713384"]];
-entregas.forEach(([direccion,nota,q],i) => {
+// Orden de reparto por distrito (posición en las listas de arriba, empezando en 0)
+const orden=[0,1,9,10,2, 14,15,16, 13, 11, 4,5,6,7,8,18,20,21,23,24, 22,25,26,27,28,29,30,31,32,33,34, 3,12,17,19];
+let grupo="";
+orden.forEach(i => {
+  const [direccion,nota,q]=entregas[i];
+  const g=distritos[i].replace(" (probable)","");
+  if(g!==grupo){grupo=g;const t=document.createElement("h3");t.textContent=g===X?"Distrito por confirmar":g;document.getElementById("lista").append(t);}
   const [tit,rec,t1,t2]=clientes[i];
   const li=document.createElement("li");
   const add=(t,x)=>{const e=document.createElement(t);e.textContent=x;li.append(e);return e};
